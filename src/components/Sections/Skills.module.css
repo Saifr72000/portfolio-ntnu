@@ -1,0 +1,171 @@
+.skills {
+  padding: var(--section-padding-y) 0;
+  position: relative;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--section-padding-x);
+}
+
+.header {
+  margin-bottom: 60px;
+}
+
+.subtitle {
+  color: var(--text-body);
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  padding: 28px;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-default);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  transition: all var(--transition-medium);
+  overflow: hidden;
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+}
+
+.card:hover .cardGlow {
+  opacity: 1;
+}
+
+.iotAccent .iconWrapper {
+  color: var(--accent-iot);
+  background: rgba(45, 255, 176, 0.05);
+}
+
+.iotAccent .skillTag {
+  border-color: rgba(45, 255, 176, 0.2);
+  color: var(--accent-iot);
+}
+
+.iotAccent .skillTag:hover {
+  border-color: var(--accent-iot);
+  background: rgba(45, 255, 176, 0.1);
+}
+
+.iotAccent:hover {
+  border-color: rgba(45, 255, 176, 0.3);
+}
+
+.cardGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+}
+
+.iotAccent .cardGlow {
+  background: linear-gradient(90deg, transparent, var(--accent-iot), transparent);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.iconWrapper {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid var(--border-default);
+  padding: 10px;
+}
+
+[data-theme="light"] .iconWrapper {
+  background: rgba(8, 145, 178, 0.08);
+}
+
+[data-theme="light"] .iotAccent .iconWrapper {
+  background: rgba(5, 150, 105, 0.08);
+}
+
+.iconWrapper svg {
+  width: 100%;
+  height: 100%;
+}
+
+.categoryTitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-bright);
+}
+
+.skillsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skillTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  background: transparent;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  transition: all var(--transition-fast);
+}
+
+.skillTag:hover {
+  border-color: var(--accent-primary);
+  background: rgba(0, 255, 255, 0.08);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+}
+
+[data-theme="light"] .skillTag {
+  border-color: rgba(8, 145, 178, 0.25);
+}
+
+[data-theme="light"] .skillTag:hover {
+  background: rgba(8, 145, 178, 0.08);
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 24px;
+  }
+}

@@ -1,0 +1,120 @@
+.card {
+  position: relative;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-default);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: all var(--transition-medium);
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--glow-primary);
+}
+
+.cardLink {
+  display: flex;
+  align-items: center;
+  padding: 32px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.accentBar {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px;
+  height: 60%;
+  background: var(--accent-primary);
+  transition: transform var(--transition-medium);
+}
+
+.card:hover .accentBar {
+  transform: translateY(-50%) scaleY(1);
+}
+
+.content {
+  flex: 1;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.year {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+.title {
+  font-size: 28px;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  transition: color var(--transition-fast);
+}
+
+.card:hover .title {
+  color: var(--accent-primary);
+}
+
+.subtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.description {
+  color: var(--text-body);
+  margin-bottom: 20px;
+  max-width: 600px;
+}
+
+.techStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.moreCount {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.arrow {
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+  transform: translateX(0);
+}
+
+.card:hover .arrow {
+  color: var(--accent-primary);
+  transform: translateX(8px);
+}
+
+@media (max-width: 768px) {
+  .cardLink {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
+
+  .arrow {
+    margin-top: 16px;
+    align-self: flex-end;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}

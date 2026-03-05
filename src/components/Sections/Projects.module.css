@@ -1,0 +1,25 @@
+.projects {
+  padding: var(--section-padding-y) 0;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--section-padding-x);
+}
+
+.header {
+  margin-bottom: 60px;
+}
+
+.description {
+  max-width: 500px;
+  color: var(--text-body);
+  margin-top: 16px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
