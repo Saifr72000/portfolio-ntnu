@@ -4,7 +4,12 @@ import Badge from './Badge';
 import styles from './Card.module.css';
 
 export default function Card({ project }) {
-  const categoryVariant = project.category === 'iot' ? 'iot' : 'research';
+  const categoryVariant =
+    project.category === 'iot'
+      ? 'iot'
+      : project.category === 'b2b'
+        ? 'b2b'
+        : 'research';
 
   return (
     <motion.article 

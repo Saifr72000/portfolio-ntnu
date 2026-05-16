@@ -29,6 +29,11 @@
   color: var(--accent-research);
 }
 
+.b2b {
+  border-color: var(--accent-b2b);
+  color: var(--accent-b2b);
+}
+
 .tech {
   border-color: var(--accent-primary);
   color: var(--accent-primary);

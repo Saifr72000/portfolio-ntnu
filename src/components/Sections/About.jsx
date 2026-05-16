@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { Badge } from '../UI';
 import { personalInfo } from '../../data/projects';
+import profileImage from '../../assets/profile/Profile Image -1.png';
 import styles from './About.module.css';
 
 export default function About() {
@@ -38,9 +38,11 @@ export default function About() {
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className={styles.imagePlaceholder}>
-              <span className={styles.placeholderText}>Profile Image</span>
-            </div>
+            <img
+              src={profileImage}
+              alt={`${personalInfo.name} portrait`}
+              className={styles.profileImage}
+            />
           </motion.div>
         </div>
       </div>

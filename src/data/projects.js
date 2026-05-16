@@ -19,7 +19,7 @@ export const projects = [
     ],
     stats: {
       sensors: "3",
-      dataPoints: "1000+",
+      layers: "4",
       uptime: "99.9%",
     },
     heroImage: "/images/airsense-hero.png",
@@ -158,6 +158,87 @@ export const projects = [
       "3 configurable input types: rating scales, toggles, text",
       "Structured data export for academic analysis",
       "Secure authentication with JWT tokens",
+    ],
+  },
+  {
+    id: "jobpulse",
+    title: "JobPulse Platform",
+    subtitle: "B2B Recruitment Campaign Management",
+    description:
+      "A bachelor thesis platform for En Lys Fremtid AS that unifies recruitment orders, multi-channel campaign reporting, and candidate tracking in one system — replacing fragmented spreadsheets and ad dashboards.",
+    category: "b2b",
+    year: "2025",
+    tech: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "AWS S3",
+      "JWT Auth",
+      "REST API",
+    ],
+    stats: {
+      adPlatforms: "5+",
+      interfaces: "2",
+      teamSize: "3",
+    },
+    heroImage: "/images/jobpulse-hero.png",
+    timeline: [
+      {
+        step: 1,
+        title: "Discovery & Research",
+        description:
+          "Conducted stakeholder interviews with the client and industry contacts, plus competitor analysis. Identified fragmentation across platforms, spreadsheets, and email as the core operational problem.",
+        chips: ["Interviews", "Research", "Analysis"],
+      },
+      {
+        step: 2,
+        title: "UX Design & Prototyping",
+        description:
+          "Iterative wireframing and prototyping in Figma with user testing sessions. Applied Nielsen heuristics and Norwegian universal design requirements throughout the interface design.",
+        chips: ["Figma", "Usability", "Accessibility"],
+      },
+      {
+        step: 3,
+        title: "Platform Architecture",
+        description:
+          "Scoped a single-tenant MERN architecture with JWT auth for AdminUser and ClientUser roles. Structured the frontend with role-based routes across admin, client, and shared areas.",
+        chips: ["MERN", "JWT", "REST"],
+      },
+      {
+        step: 4,
+        title: "Core Product Build",
+        description:
+          "Built order management with adaptive forms, a media bank with S3 pre-signed uploads, campaign KPI dashboards, and candidate pipelines from Meta Lead Ads through hire/reject stages.",
+        chips: ["Orders", "S3", "Dashboard"],
+      },
+      {
+        step: 5,
+        title: "Ad Platform Integrations",
+        description:
+          "Integrated Meta, LinkedIn, TikTok, and Snapchat APIs using an adapter pattern that normalizes divergent responses into one reporting schema — keeping the dashboard platform-agnostic.",
+        chips: ["Adapters", "APIs", "Reporting"],
+      },
+      {
+        step: 6,
+        title: "Testing & Delivery",
+        description:
+          "Ran Agile sprints with NTNU and client check-ins. Validated the platform through user testing against usability and universal design criteria before production deployment.",
+        chips: ["Agile", "Testing", "Deploy"],
+      },
+    ],
+    contributions: [
+      "Full-stack MERN development across admin and client interfaces",
+      "Ad platform adapter pattern and unified reporting schema",
+      "JWT role-based access control and protected routing",
+      "AWS S3 pre-signed upload pipeline for campaign assets",
+    ],
+    outcomes: [
+      "Single system for orders, campaigns, candidates, and asset management",
+      "Normalized KPIs across Meta, LinkedIn, TikTok, Snapchat, and more",
+      "Candidate pipeline from lead ingestion through hire/reject tracking",
+      "Deployed for a real client (Vercel frontend, Render backend)",
     ],
   },
 ];

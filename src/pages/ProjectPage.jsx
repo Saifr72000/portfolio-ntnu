@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Badge, Button } from '../components/UI';
+import { Badge, Button, ImageLightbox } from '../components/UI';
 import { Timeline } from '../components/Timeline';
 import { projects } from '../data/projects';
+import { projectAssets } from '../data/projectAssets';
 import styles from './ProjectPage.module.css';
 
 export default function ProjectPage() {
@@ -18,7 +20,28 @@ export default function ProjectPage() {
     );
   }
 
-  const categoryVariant = project.category === 'iot' ? 'iot' : 'research';
+  const categoryVariant =
+    project.category === 'iot'
+      ? 'iot'
+      : project.category === 'b2b'
+        ? 'b2b'
+        : 'research';
+
+  const assets = projectAssets[project.id];
+  const galleryImages = assets?.gallery ?? [];
+  const galleryAlts = assets?.galleryAlts ?? [];
+  const [lightboxImage, setLightboxImage] = useState(null);
+  const [lightboxAlt, setLightboxAlt] = useState('');
+
+  const openLightbox = (src, alt) => {
+    setLightboxImage(src);
+    setLightboxAlt(alt);
+  };
+
+  const closeLightbox = () => {
+    setLightboxImage(null);
+    setLightboxAlt('');
+  };
 
   return (
     <article className={styles.page}>
@@ -93,9 +116,17 @@ export default function ProjectPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          <div className={styles.imagePlaceholder}>
-            <span className={styles.placeholderText}>Project Screenshot / Hero Image</span>
-          </div>
+          {assets?.hero ? (
+            <img
+              src={assets.hero}
+              alt={assets.heroAlt ?? `${project.title} overview`}
+              className={styles.heroImg}
+            />
+          ) : (
+            <div className={styles.imagePlaceholder}>
+              <span className={styles.placeholderText}>Project Screenshot / Hero Image</span>
+            </div>
+          )}
         </motion.div>
 
         <motion.div
@@ -194,20 +225,49 @@ export default function ProjectPage() {
           </motion.div>
 
           <div className={styles.gallery}>
-            {[1, 2, 3].map((num) => (
-              <motion.div
-                key={num}
-                className={styles.galleryItem}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.5, delay: num * 0.1 }}
-              >
-                <div className={styles.galleryPlaceholder}>
-                  <span className={styles.placeholderText}>Screenshot {num}</span>
-                </div>
-              </motion.div>
-            ))}
+            {galleryImages.length > 0
+              ? galleryImages.map((src, index) => (
+                  <motion.div
+                    key={index}
+                    className={styles.galleryItem}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-50px' }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                  >
+                    <button
+                      type="button"
+                      className={styles.galleryTrigger}
+                      onClick={() =>
+                        openLightbox(
+                          src,
+                          galleryAlts[index] ?? `${project.title} screenshot ${index + 1}`,
+                        )
+                      }
+                      aria-label={`View ${galleryAlts[index] ?? `screenshot ${index + 1}`} full size`}
+                    >
+                      <img
+                        src={src}
+                        alt={galleryAlts[index] ?? `${project.title} screenshot ${index + 1}`}
+                        className={styles.galleryImg}
+                      />
+                    </button>
+                  </motion.div>
+                ))
+              : [1, 2, 3].map((num) => (
+                  <motion.div
+                    key={num}
+                    className={styles.galleryItem}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-50px' }}
+                    transition={{ duration: 0.5, delay: num * 0.1 }}
+                  >
+                    <div className={styles.galleryPlaceholder}>
+                      <span className={styles.placeholderText}>Screenshot {num}</span>
+                    </div>
+                  </motion.div>
+                ))}
           </div>
         </section>
 
@@ -223,6 +283,12 @@ export default function ProjectPage() {
           </Button>
         </motion.div>
       </div>
+
+      <ImageLightbox
+        image={lightboxImage}
+        alt={lightboxAlt}
+        onClose={closeLightbox}
+      />
     </article>
   );
 }
