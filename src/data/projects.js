@@ -203,14 +203,14 @@ export const projects = [
         step: 3,
         title: "Platform Architecture",
         description:
-          "Scoped a single-tenant MERN architecture with JWT auth for AdminUser and ClientUser roles. Structured the frontend with role-based routes across admin, client, and shared areas.",
+          "Scoped a single-tenant MERN architecture with JWT auth for ClientUser roles.",
         chips: ["MERN", "JWT", "REST"],
       },
       {
         step: 4,
         title: "Core Product Build",
         description:
-          "Built order management with adaptive forms, a media bank with S3 pre-signed uploads, campaign KPI dashboards, and candidate pipelines from Meta Lead Ads through hire/reject stages.",
+          "Built order management with adaptive forms, a media bank with S3 pre-signed uploads, campaign KPI dashboards, and live data from various social platforms.",
         chips: ["Orders", "S3", "Dashboard"],
       },
       {
@@ -224,12 +224,12 @@ export const projects = [
         step: 6,
         title: "Testing & Delivery",
         description:
-          "Ran Agile sprints with NTNU and client check-ins. Validated the platform through user testing against usability and universal design criteria before production deployment.",
+          "Ran agile sprints throughout the development process. Validated the platform through user testing against usability and universal design criteria.",
         chips: ["Agile", "Testing", "Deploy"],
       },
     ],
     contributions: [
-      "Full-stack MERN development across admin and client interfaces",
+      "Full-stack MERN development across the platform",
       "Ad platform adapter pattern and unified reporting schema",
       "JWT role-based access control and protected routing",
       "AWS S3 pre-signed upload pipeline for campaign assets",
@@ -237,7 +237,6 @@ export const projects = [
     outcomes: [
       "Single system for orders, campaigns, candidates, and asset management",
       "Normalized KPIs across Meta, LinkedIn, TikTok, Snapchat, and more",
-      "Candidate pipeline from lead ingestion through hire/reject tracking",
       "Deployed for a real client (Vercel frontend, Render backend)",
     ],
   },
